@@ -3,6 +3,7 @@ import numpy as np
 from unittest.mock import patch, MagicMock
 
 from src.v1_color_explorer.models import ColorRelationship
+from src.v1_color_explorer.image_loader import ImageLoadError
 from src.v1_color_explorer.main import run
 
 
@@ -34,3 +35,41 @@ def test_run_successful_flow(capsys):
     # 4. Check terminal output
     captured = capsys.readouterr()
     assert "monochromatic" in captured.out.lower()
+
+
+def test_run_handles_bad_file_path(monkeypatch, capsys):
+    """Test that run() prints a clear error and stops (no crash) when the image fails to load. (NFR-05)"""
+
+    error_message = "File not found: 'missing.jpg'. Please check the path and try again."
+
+    # A list that records which later steps get called (it should stay empty)
+    steps_called = []
+
+    # 1. Write simple fake versions of each step
+    def fake_input(prompt):
+        return "missing.jpg"
+
+    def fake_load(file_path):
+        raise ImageLoadError(error_message)
+
+    def fake_region_selector(image):
+        steps_called.append("RegionSelector")
+
+    def fake_show_palette(colors, relationship):
+        steps_called.append("show_palette")
+
+    # 2. Swap the real functions for the fakes (undone automatically after the test)
+    monkeypatch.setattr("builtins.input", fake_input)
+    monkeypatch.setattr("src.v1_color_explorer.main.load", fake_load)
+    monkeypatch.setattr("src.v1_color_explorer.main.RegionSelector", fake_region_selector)
+    monkeypatch.setattr("src.v1_color_explorer.main.show_palette", fake_show_palette)
+
+    # 3. Run the program (it should NOT crash)
+    run()
+
+    # 4. The user sees the error message
+    output = capsys.readouterr().out
+    assert error_message in output
+
+    # 5. The program stopped: no region selection and no palette window
+    assert steps_called == []

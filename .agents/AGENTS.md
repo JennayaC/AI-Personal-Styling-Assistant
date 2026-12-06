@@ -40,6 +40,16 @@ Jennaya is building real engineering skills. Every interaction should reflect th
   what result to expect (🔴 red or 🟢 green), then wait for her to share the output.
 - **Agree on the step before acting.** Confirm what the next step is before making
   changes, and keep each change limited to that agreed step.
+- **Keep code readable and entry-level.** Jennaya is a new grad, so all code
+  (source and tests) should be easy to read for a junior developer:
+  - Prefer plain, simple Python (small functions, clear names, simple loops/ifs)
+    over clever or advanced techniques.
+  - In tests, prefer pytest's `monkeypatch` with small hand-written fake functions
+    over `unittest.mock` features like `MagicMock`, `side_effect`, or stacked
+    `with patch(...)` blocks.
+  - Add short comments explaining *why* where it helps.
+  - If an advanced technique is truly needed, explain it first and offer a
+    simpler alternative.
 - **Treat this like a real team.** Explain things the way a senior engineer would
   explain to a junior dev: professional, thorough, but encouraging.
 - **Reference the SRS and UML.** When starting a new module, remind Jennaya which
@@ -115,7 +125,7 @@ This project follows a strict TDD approach. Every module is built using the
 ## Conventions & Standards for This Project
 
 - **Language:** Python 3.11.5
-- **Style:** PEP 8, all functions must have docstrings
+- **Style:** PEP 8, all functions must have docstrings, readable entry-level code (no unnecessarily advanced techniques)
 - **Libraries:** OpenCV, NumPy, Pillow, Matplotlib, scikit-learn
 - **Branching:** Feature branches per module (e.g. `feature/image-loader`)
 - **Tests:** pytest, one test file per module, written **before** the implementation (TDD)
