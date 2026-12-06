@@ -20,7 +20,8 @@ def test_run_successful_flow(capsys):
          patch("src.v1_color_explorer.main.load", return_value=fake_img), \
          patch("src.v1_color_explorer.main.RegionSelector") as mock_selector_cls, \
          patch("src.v1_color_explorer.main.extract_colors", return_value=fake_rgb_colors), \
-         patch("src.v1_color_explorer.main.analyze", return_value=fake_relationship):
+         patch("src.v1_color_explorer.main.analyze", return_value=fake_relationship), \
+         patch("src.v1_color_explorer.main.show_palette"):
 
         # Configure the RegionSelector mock instance
         mock_instance = MagicMock()

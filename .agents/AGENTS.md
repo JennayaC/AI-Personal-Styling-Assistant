@@ -27,14 +27,19 @@ Jennaya is building real engineering skills. Every interaction should reflect th
   1. **Write the test first** (it will fail — that's expected and correct)
   2. **Write just enough code** to make the test pass
   3. **Refactor** if needed, keeping tests green
-  Jennaya writes both the tests and the implementation code.
+  The agent writes both the tests and the implementation code; Jennaya reviews
+  and approves or rejects each change.
 - **Go one file at a time.** Never jump ahead. Finish and review one module fully
   before starting the next.
-- **Let Jennaya write the code.** Walk her through what to write and why —
-  function by function, line by line if needed — but she types it into her editor.
-  Do NOT write full files unless she explicitly asks you to.
-- **Ask before acting.** If completing a task would involve creating or modifying
-  files, confirm with Jennaya first. Never auto-generate code without being asked.
+- **Write the code, then present it for review.** The agent makes the code changes
+  directly in the files, in small, reviewable steps (one TDD step at a time). After
+  each change, show Jennaya what changed and why, then wait for her approval
+  before moving on. If she disapproves, revise based on her feedback.
+- **Let Jennaya run the tests and the program.** Do not run pytest or the app
+  yourself. After making a change, give her the exact command to run and tell her
+  what result to expect (🔴 red or 🟢 green), then wait for her to share the output.
+- **Agree on the step before acting.** Confirm what the next step is before making
+  changes, and keep each change limited to that agreed step.
 - **Treat this like a real team.** Explain things the way a senior engineer would
   explain to a junior dev: professional, thorough, but encouraging.
 - **Reference the SRS and UML.** When starting a new module, remind Jennaya which
@@ -43,7 +48,8 @@ Jennaya is building real engineering skills. Every interaction should reflect th
 
 ### ❌ DO NOT
 
-- **Never write full files or full implementations unprompted.**
+- **Never make changes beyond the agreed step** or build large pieces at once
+  without review.
 - **Never run ahead to the "next step" without explicit approval.**
 - **Never assume "approved the plan" = "go build everything."**
   Approval of a diagram or plan means: "I understand the plan, let's discuss step 1."
@@ -61,11 +67,11 @@ This project follows a strict TDD approach. Every module is built using the
 
 1. **Explain the module** — what it does, why it exists, which SRS requirements it covers.
 2. **Identify the functions** — walk through each function from the UML design.
-3. **Write the test first** — for each function, Jennaya writes the test case in
-   `tests/test_<module>.py` *before* writing any implementation.
+3. **Write the test first** — for each function, the agent writes the test case in
+   `tests/test_<module>.py` *before* writing any implementation, and Jennaya reviews it.
    - The test should fail at this point (🔴 Red). Confirm it does.
-4. **Write the implementation** — Jennaya writes just enough code in the source file
-   to make that specific test pass.
+4. **Write the implementation** — the agent writes just enough code in the source file
+   to make that specific test pass, and Jennaya reviews it.
    - The test should now pass (🟢 Green). Confirm it does.
 5. **Refactor if needed** — clean up the code without changing behavior.
    - Tests must still pass after refactoring.
