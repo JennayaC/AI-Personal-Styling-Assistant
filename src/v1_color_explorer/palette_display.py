@@ -1,4 +1,10 @@
-import matplotlib.pyplot as plt 
+"""
+palette_display.py
+Shows the color palette as side-by-side swatches in a Matplotlib window,
+titled with the color relationship label and description.
+Maps to: FR-06, FR-08
+"""
+import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from src.v1_color_explorer.models import Color, ColorRelationship
 

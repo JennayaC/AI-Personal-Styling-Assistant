@@ -1,3 +1,9 @@
+"""
+color_theory.py
+Identifies the color relationship of a palette (monochromatic, analogous,
+complementary, or triadic) by comparing hue angles on the color wheel.
+Maps to: FR-07, FR-08
+"""
 from src.v1_color_explorer.models import Color, ColorRelationship
 
 def hue_distance(h1: float, h2: float) -> float:
@@ -18,6 +24,8 @@ def is_monochromatic(colors:list[Color], threshold = 15.0) -> bool:
     
     Args:
         colors: A list of colors to check.
+        threshold: The largest hue difference (in degrees) from the first
+            color that still counts as monochromatic. Defaults to 15.0.
         
     Returns:
         True if the colors are monochromatic, False otherwise.
@@ -37,6 +45,8 @@ def is_analogous(colors:list[Color], threshold = 60.0) -> bool:
     
     Args:
         colors: A list of colors to check.
+        threshold: The largest hue difference (in degrees) from the first
+            color that still counts as analogous. Defaults to 60.0.
         
     Returns:
         True if the colors are analogous, False otherwise.
@@ -56,6 +66,9 @@ def is_complementary(colors:list[Color], target: float = 180.0, tolerance: float
     
     Args:
         colors: A list of colors to check.
+        target: The ideal hue difference in degrees. Defaults to 180.0.
+        tolerance: How far (in degrees) the difference may be from the
+            target. Defaults to 15.0.
         
     Returns:
         True if the colors are complementary, False otherwise.
@@ -75,6 +88,10 @@ def is_triadic(colors:list[Color], target: float = 120.0, tolerance: float = 15.
     
     Args:
         colors: A list of colors to check.
+        target: The ideal hue difference in degrees between each pair of
+            colors. Defaults to 120.0.
+        tolerance: How far (in degrees) each difference may be from the
+            target. Defaults to 15.0.
         
     Returns:
         True if the colors are triadic, False otherwise.

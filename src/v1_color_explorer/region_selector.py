@@ -10,6 +10,10 @@ class RegionSelector:
 
     #Initial this class with a loaded image
     def __init__(self, image):
+        """
+        Args:
+            image: The loaded image as a NumPy array.
+        """
         self.image = image
 
     def select_region(self):

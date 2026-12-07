@@ -1,8 +1,23 @@
+"""
+models.py
+Data classes shared between modules (Color and ColorRelationship), plus a
+helper that converts an RGB tuple into a Color.
+Maps to: FR-05, FR-07, FR-08
+"""
 from dataclasses import dataclass
 import colorsys
 
 @dataclass
 class Color:
+    """
+    A single color from the palette, stored in several formats.
+
+    Attributes:
+        hex: The color as a hex string, e.g. "#ff0000".
+        rgb: The color as an (R, G, B) tuple with values 0-255.
+        hsl: The color as (hue in degrees 0-360, saturation 0-1, lightness 0-1).
+        percentage: How much of the selected region this color covers (0-1).
+    """
     hex: str
     rgb: tuple[int, int, int]
     hsl: tuple[float, float, float]

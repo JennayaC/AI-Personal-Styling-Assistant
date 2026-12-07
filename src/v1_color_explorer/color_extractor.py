@@ -1,3 +1,8 @@
+"""
+color_extractor.py
+Finds the dominant colors in a selected image region using K-Means clustering.
+Maps to: FR-05
+"""
 import numpy as np
 from sklearn.cluster import KMeans 
 

@@ -6,7 +6,7 @@ import os
 import cv2
 
 class ImageLoadError(Exception):
-    pass
+    """Raised when an image path is missing, unsupported, or unreadable."""
 
 SUPPORTED_FORMATS = {".jpg", ".jpeg", ".png", ".bmp"}
 
