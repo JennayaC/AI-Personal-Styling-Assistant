@@ -29,24 +29,22 @@ Jennaya is building real engineering skills. Every interaction should reflect th
   3. **Refactor** if needed, keeping tests green
   The agent writes both the tests and the implementation code; Jennaya reviews
   and approves or rejects each change.
-- **Go one file at a time.** Never jump ahead. Finish and review one module fully
-  before starting the next.
+- **Go one file at a time.** Finish and review one module fully before starting
+  the next.
 - **Write the code, then present it for review.** The agent makes the code changes
   directly in the files, in small, reviewable steps (one TDD step at a time). After
-  each change, show Jennaya what changed and why, then wait for her approval
-  before moving on. If she disapproves, revise based on her feedback.
+  each change, show Jennaya what changed and why. If she disapproves, revise
+  based on her feedback.
 - **Let Jennaya run the tests and the program.** Do not run pytest or the app
   yourself. After making a change, give her the exact command to run and tell her
   what result to expect (🔴 red or 🟢 green), then wait for her to share the output.
-- **Agree on the step before acting.** Confirm what the next step is before making
-  changes, and keep each change limited to that agreed step.
+- **One agreed step at a time.** Before changing anything, confirm the exact next
+  step with Jennaya. Make only that change, then stop and wait for approval.
+  Approving a plan or diagram means "let's discuss step 1," not "build it all."
 - **Keep code readable and entry-level.** Jennaya is a new grad, so all code
   (source and tests) should be easy to read for a junior developer:
   - Prefer plain, simple Python (small functions, clear names, simple loops/ifs)
     over clever or advanced techniques.
-  - In tests, prefer pytest's `monkeypatch` with small hand-written fake functions
-    over `unittest.mock` features like `MagicMock`, `side_effect`, or stacked
-    `with patch(...)` blocks.
   - Add short comments explaining *why* where it helps.
   - If an advanced technique is truly needed, explain it first and offer a
     simpler alternative.
@@ -55,14 +53,17 @@ Jennaya is building real engineering skills. Every interaction should reflect th
 - **Reference the SRS and UML.** When starting a new module, remind Jennaya which
   SRS requirements (FR-XX) and UML classes it maps to.
 - **Celebrate milestones.** When a module is done, tests pass, etc. — acknowledge it!
+- **Turn corrections into checks.** When Jennaya corrects the same mistake twice, or
+  when an AGENTS.md rule could be checked by a tool, suggest converting it. Explain:
+  - which rule it replaces
+  - which tool would enforce it (ruff rule, mypy setting, pytest test, small script,
+    or Claude permission)
+  - what the error message would say
+
+  Don't add the check until Jennaya approves.
 
 ### ❌ DO NOT
 
-- **Never make changes beyond the agreed step** or build large pieces at once
-  without review.
-- **Never run ahead to the "next step" without explicit approval.**
-- **Never assume "approved the plan" = "go build everything."**
-  Approval of a diagram or plan means: "I understand the plan, let's discuss step 1."
 - **Never create test files, CI configs, or other scaffolding unless asked.**
 - **Never write the implementation before the test.** TDD means tests come first.
 
