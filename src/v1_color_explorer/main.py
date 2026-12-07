@@ -22,7 +22,13 @@ def run() -> None:
     file_path = input("Enter the path to your outfit image: ").strip()
 
     # FR-01, FR-02, FR-03: Load and validate the image
-    image = load(file_path)
+    # NFR-05: If loading fails, show the clear error message and stop,
+    # instead of crashing with a traceback.
+    try:
+        image = load(file_path)
+    except ImageLoadError as error:
+        print(error)
+        return
 
     # FR-04: Let the user draw a rectangle around a clothing item
     selector = RegionSelector(image)
