@@ -28,3 +28,14 @@ def test_color_extractor_raises_value_error_for_empty_input():
     with pytest.raises(ValueError):
         extract_colors(empty_region, n_colors = 5)
 
+#Test that RGB order stays the same (red should not come back as blue)
+def test_color_flip_rgb():
+    #image_loader.load() already returns RGB, so build a solid red region in RGB order
+    red_region = np.zeros((10, 10, 3), dtype=np.uint8)
+    red_region[:] = (255, 0, 0)
+
+    result = extract_colors(red_region, n_colors = 1)
+
+    #If the channels were flipped, red (255, 0, 0) would come back as blue (0, 0, 255)
+    assert result[0] == (255, 0, 0), "Red and blue channels were swapped."
+
