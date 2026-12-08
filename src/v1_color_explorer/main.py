@@ -12,6 +12,30 @@ from src.v1_color_explorer.models import rgb_to_color
 from src.v1_color_explorer.palette_display import show_palette
 
 
+def select_region_with_retry(image) -> tuple[int, int, int, int] | None:
+    """
+    Let the user select a region, and offer to try again if they cancel.
+
+    Args:
+        image: The loaded image as a NumPy array.
+
+    Returns:
+        The selected region as an (x, y, w, h) tuple, or None if the user
+        chose not to try again.
+    """
+    selector = RegionSelector(image)
+
+    # Keep asking until the user draws a region or decides to stop
+    while True:
+        try:
+            return selector.select_region()
+        except ValueError as error:
+            print(error)
+            answer = input("Would you like to try again? (y/n): ").strip().lower()
+            if answer not in ("y", "yes"):
+                return None
+
+
 def run() -> None:
     """
     Run the full color palette pipeline: prompt for an image path, load it,
@@ -31,8 +55,12 @@ def run() -> None:
         return
 
     # FR-04: Let the user draw a rectangle around a clothing item
-    selector = RegionSelector(image)
-    x, y, w, h = selector.select_region()
+    # NFR-05: If they cancel, offer to try again instead of crashing
+    region_box = select_region_with_retry(image)
+    if region_box is None:
+        print("No region selected. Exiting the program.")
+        return
+    x, y, w, h = region_box
 
     # Crop the image to the selected region (rows = y, columns = x)
     region = image[y:y + h, x:x + w]
